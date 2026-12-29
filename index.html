@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brian Lichliter, Design Lead</title>
+<meta name="description" content="Brian Lichliter, Design Lead, AI &amp; Developer Platforms at Workday. Projects and contact.">
+<link rel="canonical" href="https://lichliter.github.io/">
+<link rel="icon" href="img/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lichliter.github.io/">
+<meta property="og:title" content="Brian Lichliter, Design Lead">
+<meta property="og:description" content="AI &amp; Developer Platforms at Workday. Jazz trombonist.">
+<meta property="og:image" content="https://lichliter.github.io/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1a130e">
+<link rel="preload" href="img/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Hanken Grotesk';font-weight:400;font-display:swap;src:url(img/hanken.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-weight:400;font-display:swap;src:url(img/jost.woff2) format('woff2')}
+:root{--blur:clamp(14px,2.3vmin,26px);--pad:clamp(20px,3.2vw,52px);--small:clamp(14px,1.06vw,16px)}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{background:#1a130e}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{color:#f7efe3;font:400 var(--small)/1 'Hanken Grotesk','Helvetica Neue',sans-serif;-webkit-font-smoothing:antialiased}
+/* A dark, warm plaster wall, lit by a lamp hidden above the screen. --x drifts a little toward the pointer. */
+.room{position:fixed;overflow:hidden;inset:0 0 auto;height:calc(100vh + 12px);height:calc(100lvh + 12px);background:#2e241b}
+.room::before{content:"";position:absolute;inset:0;opacity:.042;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='l' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011 .016' numOctaves='6' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .92 0 0 0 0 .80 0 0 0 0 .62 0 1.5 0 0 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23l)'/%3E%3C/svg%3E")}
+.lamp{--x:50%;position:absolute;inset:0;background:
+radial-gradient(ellipse 25vmax 15vh at var(--x) 0,#ffe9bd75,#f0b9662e 50%,transparent),
+radial-gradient(ellipse 44vmax 92vh at var(--x) 0,#eab56a50,#b87f4226 50%,transparent),
+radial-gradient(ellipse 80vmax 125vh at var(--x) 0,#0000 18%,#080503e6 90%)}
+@media(max-width:760px){.lamp{--x:42%;background:
+radial-gradient(ellipse 44vw 9vh at var(--x) 0,#ffe9bd68,#f0b96628 50%,transparent),
+radial-gradient(ellipse 90vw 86vh at var(--x) 0,#eab56a42,#b87f4222 50%,transparent),
+radial-gradient(ellipse 130vw 118vh at var(--x) 0,#0000 12%,#080503e6 90%)}}
+@media(prefers-reduced-motion:no-preference){.lamp::after{content:"";position:absolute;inset:0;background:#080503;animation:lit 2.6s cubic-bezier(.3,0,.2,1) forwards}}
+@keyframes lit{from{opacity:.86}to{opacity:0}}
+.grain{position:absolute;inset:0;opacity:.16;mix-blend-mode:overlay;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* Darkens the room a little once you scroll past the first screen. */
+.dim{position:absolute;inset:0;background:#0b0704;opacity:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #ffc46b;outline-offset:6px;border-radius:4px}
+/* The first screen scrolls and fades as one. The small name and player then fade in, in their own places. */
+h1{position:absolute;z-index:3;margin:0;white-space:nowrap;
+font:400 clamp(46px,min(6.9vw,14vh),116px)/1 Jost,Futura,sans-serif;letter-spacing:-.032em}
+.mark{position:fixed;z-index:3;left:var(--pad);top:calc(var(--pad)*.8);padding:8px 0;font:400 calc(var(--small)*1.3)/1 Jost,Futura,sans-serif;letter-spacing:-.02em;margin-top:calc(var(--small)*-.15)}
+.open h1,.open .role,.open .deck:not(.mini){visibility:hidden!important}
+.role{position:absolute;z-index:2;left:0;right:0;top:0;margin:0;padding:0 24px;text-align:center;text-wrap:balance;
+font-size:clamp(15px,1.16vw,18px);line-height:1.5;letter-spacing:.012em;color:#f7efe3}
+.js-wait{visibility:hidden}
+nav{position:fixed;z-index:3;right:var(--pad);top:calc(var(--pad)*.8);display:flex;gap:clamp(13px,2.6vw,42px)}
+nav a{padding:8px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 4px)/0 1px no-repeat;transition:background-size .6s}
+nav a:hover{background-size:100% 1px}
+.veil{position:fixed;z-index:2;inset:0 0 auto;height:calc(var(--pad)*1.6 + 64px);opacity:0;pointer-events:none;background:#0b0704b8;
+-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+main{position:relative;padding-top:80vh;padding-top:calc(100svh - 22vh + 12px)}
+section{min-height:100vh;padding:24vh var(--pad) 0}
+h2{margin:0;font:400 clamp(30px,3.3vw,52px)/1 Jost,Futura,sans-serif;letter-spacing:-.025em}
+/* A record's own page. It opens over the room, as one centered column. */
+.more{display:block;width:fit-content;margin-top:12px;padding:4px 0;color:#fffaf0;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat}
+main{transition:opacity .5s}.open main{opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}.open{overflow:hidden}
+.tale{position:fixed;z-index:1;inset:0;overflow-y:auto;overscroll-behavior:contain}
+.side{animation:rise .6s .15s both}
+@keyframes rise{from{opacity:0}}
+/* One centered column, like an article. */
+.notes{max-width:calc(680px + var(--pad)*2);margin:0 auto;padding:clamp(130px,19vh,190px) var(--pad) 14vh}
+.notes h2:focus{outline:none}.notes h2{font-size:clamp(42px,5vw,72px)}
+.lead{margin:20px 0 0;font-size:clamp(20px,1.8vw,26px);line-height:1.4;color:#e9dcc7;text-wrap:balance}
+dl{margin:30px 0 0;display:flex;flex-wrap:wrap;gap:14px 48px;line-height:1.45}dt{color:#bda888}dd{margin:0}
+.notes>.stand{--s:min(58vw,380px);margin:calc(var(--s) + 56px) 0 76px}
+.notes>.stand .sleeve{width:var(--s);left:calc(50% - var(--s)*.58)}.notes>.stand .disc{width:calc(var(--s)*.975);left:calc(50% - var(--s)*.395)}
+.notes>.stand h3{font-size:calc(var(--s)*.125)}
+.body{font-size:clamp(18px,1.4vw,20px);line-height:1.65;color:#eee2cf}
+.body h3{margin:0 0 10px;font:400 clamp(24px,2vw,29px)/1.25 Jost,Futura,sans-serif;letter-spacing:-.01em;color:#fffaf0}.body p{margin:0 0 46px;text-wrap:pretty}
+.notes footer{margin-top:70px;display:flex;justify-content:space-between;align-items:flex-end}
+.back{padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 6px)/100% 1px no-repeat}
+.next{width:190px;line-height:1.3}.next .stand{display:block;margin:160px 0 16px}.next .stand>*{display:block}
+@media(max-width:760px){.notes{padding-top:124px}.notes>.stand{margin-bottom:56px}.next{width:150px}.next .stand{margin-top:126px}}
+@media(prefers-reduced-motion:reduce){.side{animation:none}}
+/* An oak bookcase with a slatted back and a lamp hidden under each board. */
+#projects,#work{padding:22vh var(--pad) 0;min-height:0}
+#projects h2,#work h2{max-width:1240px;margin:0 auto;padding:0 0 34px}
+#contact{margin-top:12vh}
+.wall{isolation:isolate;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(12,1fr);gap:9px;padding:9px;border-radius:2px;position:relative;background:linear-gradient(90deg,#4a3623,#6b5034 32%,#624a2e 66%,#402e1d);box-shadow:0 50px 90px -20px #000c,0 0 0 1px #0a0f0b80,inset 0 1px #a58359}
+.item{position:relative;display:flex;min-width:0}
+/* Light falls off fast: bright right under the board, gone before it reaches the shelf. */
+.bay{--x:50%;--w:36%;--on:1;position:relative;flex:1;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;background:repeating-linear-gradient(90deg,#060302 0 5px,#7d5f40 5px 6px,#4e3925 7px 13px,#2c1f14 18px);box-shadow:inset 0 0 60px 12px #070402}
+.bay::before{content:"";position:absolute;inset:0;opacity:var(--on);transition:opacity 2.4s;background:
+radial-gradient(ellipse var(--w) 70px at var(--x) 0,#ffe9bd9c,#ffcb7a3d 50%,transparent),
+radial-gradient(ellipse calc(var(--w)*1.7) 64% at var(--x) 0,#f6b85e66,#c07f3626 52%,transparent),
+linear-gradient(#08040200 30%,#080402a6)}
+.dark .bay::before,.dark.bay::before{opacity:.06}
+.bay>*{position:relative;z-index:1}
+.wall::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.17;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* No two lamps hang in the same place or burn the same. */
+.duo .bay{--x:86%;--w:40%}.l2 .bay{--x:63%;--w:27%}.l3 .bay{--x:90%;--w:34%;--on:.8}.l4 .bay{--x:80%;--w:26%}.l5 .bay{--x:60%;--w:46%;--on:.72}
+/* Names sit on the slats, beside the pool of light. The slats sink into shadow behind them. */
+.bay::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 370px 140px at 140px 66px,#0d0704b0 32%,transparent)}
+.plate{position:absolute;z-index:1;top:0;left:0;right:0;padding:26px 28px 0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:baseline}
+.plate h3{margin:0;font:400 clamp(18px,1.45vw,21px)/1.25 'Hanken Grotesk',sans-serif;color:#fffaf0}
+.plate p{margin:0;grid-column:1/-1;max-width:23em;font-size:clamp(14px,1.06vw,16px);line-height:1.5;color:#f0e5d3;text-wrap:balance}
+.plate a{justify-self:start;font-size:14px;color:#f0e5d3;padding:4px 0;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat}
+.plate a:hover{color:#fff}
+.duo{grid-column:span 5;grid-row:span 2}.wide,.half{grid-column:span 7}.half+.half{grid-column:span 5}
+.screen{display:block;width:100%;height:auto;background:#0c0a09}
+.phone,.panel,.led{overflow:hidden;background:#0d0a08;box-shadow:0 -1px #e8b97055,0 0 0 1px #1c140e,0 12px 10px -5px #000,0 30px 44px -8px #000c}
+.phone{width:min(78%,396px);border-radius:48px;padding:6px;margin:138px 0 13px}.phone .screen{border-radius:42px}
+.panel{width:min(80%,570px);border-radius:7px;margin:136px 0 13px}
+.panel .screen,.phone .screen{filter:brightness(.82) saturate(.86)}
+.video,.tabs{position:relative}
+.tabs img+img{position:absolute;inset:0;height:100%}
+.popup{position:absolute;top:10px;right:10px;width:35%;height:auto;border-radius:8px;filter:brightness(.84) sepia(.1);box-shadow:0 12px 30px #000c}
+.led{width:min(74%,372px);border-radius:4px;padding:10px;margin:136px 0 12px}
+.led .screen{background:#060606}
+/* The shelf on the first screen. The turntable stands on it until you scroll. */
+.ledge{--y:71vh;z-index:1;position:absolute;left:0;right:0;top:var(--y);max-width:1240px;width:calc(100% - var(--pad)*2);margin:0 auto}
+.ledge,.stand{height:13px;border-radius:1.500px;background:linear-gradient(90deg,#5d452c,#8a6942 34%,#7d5e3a 66%,#543e28);box-shadow:inset 0 1px #c9a273,inset 0 -5px 5px -3px #2a1c10,0 26px 34px -8px #000c,0 60px 80px -20px #000a}
+.ledge .pothos{position:absolute;left:-10px;height:min(66vh,600px);width:auto;top:calc(min(66vh,600px)*-.2475);filter:brightness(.72) saturate(.82) drop-shadow(0 14px 12px #0009)}
+/* One quiet line under the player. It does the same as pressing the player itself. */
+.cue{position:absolute;top:calc(100% + 12px);right:calc(clamp(190px,27vw,390px)*.59);transform:translateX(50%);padding:24px 0 10px;white-space:nowrap;line-height:1.2;color:#e9dcc7;cursor:pointer;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 7px)/0 1px no-repeat;transition:background-size .6s,opacity .8s,visibility .8s}
+.cue::before{content:"";position:absolute;left:50%;top:11px;width:8px;height:8px;margin-left:-4px;border:solid currentColor;border-width:1.3px 0 0 1.3px;transform:rotate(45deg);opacity:.75;transition:transform .6s}
+.cue:hover::before{transform:translateY(-3px) rotate(45deg)}
+.cue:hover{background-size:100% 1px}
+.playing .cue{opacity:0;visibility:hidden}
+/* The lights go down a little while the music plays. */
+.room{transition:filter 3s}.playing .room{filter:brightness(.7)}
+/* Work: three records, each on its own floating shelf. */
+.lps{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(34px,5vw,76px)}
+.stand{position:relative;margin-top:calc(80% + 6px)}
+.sleeve,.disc{position:absolute;bottom:100%;left:4%;width:80%;aspect-ratio:1}
+.sleeve{background:#222 center/cover;box-shadow:inset 0 0 0 1px #fff1,inset 2px 0 3px #fff2,7px 0 14px -5px #000b,0 6px 5px -2px #000c;filter:brightness(.86) saturate(.9)}
+.sleeve::after{content:"";position:absolute;inset:0;background:linear-gradient(172deg,#ffe6b030,#0000 42%,#0805035c)}
+.sleeve h3{position:absolute;z-index:1;margin:0;left:7%;bottom:6.500%;font:400 clamp(26px,2.75vw,42px)/1 Jost,Futura,sans-serif;letter-spacing:-.03em;color:#f3e8cf}
+.disc{left:19%;width:78%;bottom:calc(100% + 3px);border-radius:50%;transition:transform 1.1s cubic-bezier(.3,0,.1,1);background:
+radial-gradient(circle,#0b0806 0 1.300%,var(--label) 1.600% 16.500%,#0000 16.800%),
+conic-gradient(from 20deg,#fff0 0 8%,#ffe8c226 13%,#fff0 19% 52%,#ffe8c21c 60%,#fff0 67%),
+repeating-radial-gradient(circle,#120e0b 0 1.300px,#1e1813 1.800px 2.600px)}
+a.lp:hover .disc{transform:translateX(10%) rotate(70deg)}
+.eco{--label:#93ad79}.tel{--label:#b8752a}.par{--label:#c08a3e}
+.eco .sleeve{background-image:url(img/lp-ecocred.svg)}.tel .sleeve{background-image:url(img/lp-telemetry.svg)}.par .sleeve{background-image:url(img/lp-parts.svg)}
+.tel .sleeve h3{color:#2a2018;bottom:auto;top:7.500%}.par .sleeve h3{color:#2b1d12}
+.lp p{margin:0;padding:32px 4% 0;max-width:25em;line-height:1.5;color:#e9dcc7;text-wrap:pretty}
+.lp b{display:block;font-weight:400;font-size:clamp(17px,1.4vw,20px);color:#fffaf0;margin-bottom:5px}
+@media(max-width:760px){.ledge{--y:69vh;height:11px}.ledge .pothos{height:35vh;top:calc(35vh*-.2475);left:-16px}.lps{grid-template-columns:1fr;gap:64px}.sleeve h3{font-size:36px}.lp p{padding-top:26px}}
+.bay>.snake{position:absolute;right:26px;bottom:3px;height:264px;width:auto;filter:brightness(.8) saturate(.85) drop-shadow(0 10px 8px #000a)}
+.l4 .led{margin-right:112px}
+.duo .bay{justify-content:flex-end}.duo .phone{margin-right:98px}
+/* Records seen from the side, leaning on whatever is next to them. */
+.bay>.lean{position:absolute;bottom:2px;width:auto;filter:brightness(.8) saturate(.85) drop-shadow(5px 6px 6px #000b)}
+.duo .lean{height:238px;right:11px}.l4 .lean{height:178px;left:1px}
+@media(max-width:1100px){.duo .phone{margin-right:58px}.duo .lean{height:150px;right:3px}.l4 .lean{display:none}}
+/* What people leave on top of a bookcase. */
+.case{position:relative;max-width:1240px;margin:0 auto}
+.top{position:absolute;right:46px;bottom:calc(100% - 1px);display:flex;align-items:flex-end;pointer-events:none;filter:brightness(.74) saturate(.85) drop-shadow(0 6px 7px #000c)}
+.top img{display:block;height:auto}.stack{width:204px;filter:brightness(1.3)}.horn{width:296px;margin-right:-96px;position:relative;z-index:1}
+.bay>.pilea{position:absolute;left:9px;bottom:3px;height:206px;width:auto;filter:brightness(.8) saturate(.85) drop-shadow(0 10px 8px #000a)}
+.l5 .led{width:min(56%,300px);margin-left:auto;margin-right:26px}
+@media(max-width:1100px){.bay>.snake{height:176px;right:8px}.l4 .led{margin-right:122px;width:62%}.bay>.pilea{height:124px;left:4px}.l5 .led{margin-right:12px}}
+.dots{image-rendering:pixelated;-webkit-mask:radial-gradient(circle,#000 44%,#0002 52%) 0 0/calc(100%/64) calc(100%/32);mask:radial-gradient(circle,#000 44%,#0002 52%) 0 0/calc(100%/64) calc(100%/32)}
+@media(max-width:760px){.bay::after{background:radial-gradient(ellipse 250px 105px at 90px 72px,#0d0704a8 30%,transparent)}.duo .bay,.l4 .bay{--x:84%;--w:44%}.l2 .bay{--x:72%;--w:46%}.l3 .bay{--x:94%;--w:52%;--on:.95}.l5 .bay{--x:78%;--w:60%;--on:.85}.wall{gap:7px;padding:7px}.bay>.snake{height:176px;right:6px}.l4 .led{margin-right:84px;width:66%}.bay>.pilea{height:148px;left:2px}.duo .phone{margin-right:88px}.duo .lean{height:196px;right:16px}.top{right:14px;gap:0}.stack{width:112px}.horn{width:160px;margin-right:-52px}.l5 .led{width:58%;margin-right:14px}#work h2,#projects h2{padding-bottom:26px}.wall>*,.half+.half{grid-column:1/-1;grid-row:auto}.plate{padding:22px 20px 0}.phone{width:62%;border-radius:32px;padding:5px;margin-top:124px}.phone .screen{border-radius:27px}.panel{width:86%;margin-top:124px}.led{margin-top:124px}}
+
+/* Contact mirrors the first screen: the flame comes back up behind one line. */
+#contact{position:relative;height:100vh;padding:0}
+#contact h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#contact .mail{position:absolute;left:50%;top:47.5%;transform:translate(-50%,-50%);padding:14px 4px;font:400 clamp(27px,3.8vw,62px)/1.1 Jost,Futura,sans-serif;letter-spacing:-.012em;white-space:nowrap;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/0 1px no-repeat;transition:background-size .6s}
+#contact .mail:hover{background-size:100% 1px}
+.else{position:absolute;left:0;right:0;top:calc(47.5% + clamp(44px,4.6vw,74px));display:flex;justify-content:center;gap:10px}
+.else a{padding:12px;color:#e9dcc7;opacity:.75;transition:opacity .4s}
+.else a:hover,.else a:focus-visible{opacity:1}
+.else svg{display:block;width:22px;height:22px;fill:currentColor}
+
+/* Music switch: a turntable seen from the side. Off, the needle is lifted; on, it rests in the groove. */
+.deck{position:absolute;z-index:3;width:clamp(190px,27vw,390px);padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.mini{position:fixed;right:var(--pad);bottom:calc(var(--pad)*.9);width:clamp(118px,10.4vw,152px);transition:opacity .5s,visibility .5s}
+/* Steps aside while you scroll down through the shelves; comes back when you scroll up. */
+.mini.away:not(:focus-visible){opacity:0;visibility:hidden}
+.deck svg{display:block;width:100%;height:auto;overflow:visible}
+.arm{transform-origin:131px 23px;transform:rotate(20deg);transition:transform 1.5s cubic-bezier(.45,0,.15,1)}
+.ride{transform-origin:131px 23px}
+.glint{opacity:0;transition:opacity 1.2s}
+/* Hovering lowers the needle, but not right after you lift it: then it stays up until the pointer leaves. */
+@media(hover:hover){.deck[aria-pressed=false]:not(.lifted):hover .arm{transform:rotate(5deg)}}
+.deck[aria-pressed=true] .arm{transform:none}
+.deck[aria-pressed=true] .glint{opacity:1}
+/* A record is never quite flat, so the needle rises and falls once per turn. */
+.deck[aria-pressed=true] .ride{animation:ride 1.8s ease-in-out 1.5s infinite}
+.deck[aria-pressed=true] .glint{animation:turn 1.8s linear infinite}
+/* Once, a few seconds in, the needle dips toward the record and lifts again. */
+@media(prefers-reduced-motion:no-preference){.deck.fresh[aria-pressed=false] .arm{animation:dip 3.4s cubic-bezier(.45,0,.3,1) 3.5s}}
+@keyframes dip{45%,58%{transform:rotate(6deg)}}
+@keyframes ride{50%{transform:rotate(2deg)}}
+@keyframes turn{from{transform:translateX(0)}to{transform:translateX(76px)}}
+@media(prefers-reduced-motion:reduce){.deck .ride,.deck .glint{animation:none!important}.arm{transition:none}}
+
+/* First screen: the real room under one flat dark layer, melting into the wall below. */
+@font-face{font-family:League;font-display:swap;src:url(img/league.woff2) format('woff2')}
+@font-face{font-family:Mono;font-display:swap;src:url(img/mono.woff2) format('woff2')}
+.front{position:relative;height:100vh;height:100svh;min-height:480px}
+.front picture,.front picture::after{position:absolute;inset:0}.front picture{-webkit-mask:linear-gradient(#000 76%,transparent);mask:linear-gradient(#000 76%,transparent)}
+.front picture::after{content:"";background:rgb(8 6 4/.6)}.front img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px;color:#fff8ea}
+h1{position:static;font:400 min(17.6vw,62vh)/.8 League,'Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:-.004em;padding-top:.06em}
+.role{position:static;text-align:inherit;padding:0;margin-top:clamp(20px,3.4vh,40px);color:inherit;font:400 clamp(14px,1.35vw,22px)/1.5 Mono,monospace;letter-spacing:0}
+main{padding-top:0}#work{padding-top:16vh}
+@media(max-width:760px){h1{font-size:min(34vw,27vh);line-height:.84}h1 span{display:block}.role{font-size:14.5px;max-width:27em}}
+
+.title{align-items:flex-start;text-align:left;padding:clamp(20px,3.4vh,40px) var(--pad)}h1 span{display:block}h1{margin-left:-.02em;font-size:min(17.5vw,36vh);line-height:.83}
+@media(max-width:760px){h1{font-size:min(34vw,27vh)}.title .role{text-align:left;max-width:none;text-wrap:wrap}.title{padding-bottom:96px!important}}
+.title{justify-content:flex-end;padding-bottom:clamp(40px,7vh,72px)}
+.front picture::after{display:none}.front picture{-webkit-mask:linear-gradient(#000 88%,transparent);mask:linear-gradient(#000 88%,transparent)}.front img{object-position:50% 62%}
+@media(min-width:761px){h1 span{display:inline}h1{font-size:min(17.4vw,40vh);line-height:.8;white-space:nowrap}.title{padding-bottom:clamp(26px,4.4vh,44px)}.role{margin-top:clamp(12px,2vh,22px)}}
+.deck svg{color:#fff}.deck .blk{position:absolute;inset:0;color:#000;clip-path:inset(0 0 100% 0)}
+/* Going down: the photo ends in black, and the brown of the room comes up very slowly under it. */
+.front{background:linear-gradient(#000 82%,#000000d1)}.front picture{-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}.front img{object-position:50% 100%}
+.front::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:56vh;pointer-events:none;background:linear-gradient(#000000d1,#000000ab 15%,#0000007d 30%,#00000052 46%,#0000002b 64%,#00000012 82%,#0000)}
+#work,#projects{position:relative;z-index:1}main{overflow-x:clip}#work{padding-top:26vh}
+/* The shelves in the middle of the screen light up and the rest dim a little. --lit runs from 0 to 1. */
+.wall>.item{--lit:1;filter:brightness(calc(.6 + .52*var(--lit)));transition:filter .5s ease-out}
+.wall>.item:not(.dark) .bay::before{opacity:calc(var(--on)*(.28 + .72*var(--lit)));transition:opacity .8s ease-out}
+.wall>.item:focus-within{--lit:1!important}
+/* Both Tidbyts are the same device, so they share one size, set from the screen and not from their shelf. */
+.wall .item .led{width:min(21vw,300px);z-index:2}
+.led .screen{aspect-ratio:2/1;height:auto;object-fit:contain}
+@media(max-width:760px){.wall .item .led{width:50.5vw}}
+/* Lamps. Each kind is a set of light pools; --x and --y say where it sits. */
+.bay{--y:0%;--shade:linear-gradient(#08040200 30%,#080402a6)}
+.bay::before{background:var(--pool),var(--shade)}
+.bay{--spot:radial-gradient(ellipse var(--w) 70px at var(--x) 0,#ffe9bd9c,#ffcb7a3d 50%,transparent),radial-gradient(ellipse calc(var(--w)*1.7) 64% at var(--x) 0,#f6b85e66,#c07f3626 52%,transparent);
+--up:radial-gradient(ellipse var(--w) 54px at var(--x) 100%,#ffe9bdb0,#ffcb7a4d 50%,transparent),radial-gradient(ellipse calc(var(--w)*1.5) 88% at var(--x) 100%,#f6b85e80,#c07f3633 52%,transparent);
+--side:radial-gradient(ellipse 46px 34% at var(--x) var(--y),#ffe9bdb0,#ffcb7a4d 50%,transparent),radial-gradient(ellipse 48% 78% at var(--x) var(--y),#f6b85e80,#c07f3630 52%,transparent);
+--pool:var(--spot)}
+/* One lamp a shelf, each in its own place: side wall, above, floor corner, floor behind the plant, above. */
+.wall .duo .bay{--pool:var(--side);--x:100%;--y:52%;--on:.95}
+.wall .l2 .bay{--x:80%;--w:24%}
+.wall .l3 .bay{--pool:var(--up);--x:96%;--w:24%;--on:1;--shade:linear-gradient(#080402b0,#08040200 70%)}
+.wall .l4 .bay{--pool:var(--up);--x:84%;--w:24%;--on:1;--shade:linear-gradient(#080402b0,#08040200 70%)}
+.wall .l5 .bay{--x:66%;--w:34%;--on:.9}
+/* The phone stands in the middle of its shelf. The records are sized to the space beside it, so their top corner rests on it and they never cross in front. */
+.wall .duo .phone{width:72%;margin-left:auto;margin-right:auto;z-index:2}
+.wall .duo .lean{width:12.2%;height:auto;right:auto;left:85.8%}
+@media(max-width:760px){.wall .duo .phone{width:62%}.wall .duo .lean{width:16.500%;left:80.7%}}
+/* MacBooks, seen straight on: a lid with a thin black edge and a notch, and a dark metal base standing on the shelf. */
+.mac{--rim:inset 0 0 0 1.500px #57504a,inset 0 2px 1px #a08d74;position:relative;z-index:2;width:min(84%,590px);margin:130px 0 4px;border-radius:14px 14px 9px 9px}
+.wall .mac .panel{box-sizing:border-box;position:relative;width:89%;aspect-ratio:1.53;margin:0 auto;padding:7px 7px 8px;border-radius:13px 13px 0 0;background:#060505;box-shadow:var(--rim)}
+.mac .screen{display:block;width:100%;height:100%;object-fit:contain;border-radius:7px 7px 0 0;background:#000}
+.mac .tabs{padding-top:calc(7px + 3.2%)!important}.mac .tabs::before{content:"";position:absolute;left:7px;right:7px;top:7px;height:5.2%;border-radius:7px 7px 0 0;background:#1b1a1b}
+.mac .tabs .screen{object-position:0 0;background:#101012;border-radius:0}
+.mac .panel::after{content:"";position:absolute;top:5px;left:50%;width:12%;height:4.4%;margin-left:-6%;border-radius:0 0 5px 5px;background:#060505}
+.mac .popup{top:9.5%;right:2.6%;width:34%}
+.mac>i{display:block;position:relative;height:clamp(7px,.85vw,12px);border-radius:2px 2px 11px 11px/2px 2px 8px 8px;background:linear-gradient(90deg,#0009,#0000 3% 97%,#0009),linear-gradient(#94867a,#5b524b 16%,#3a3430 55%,#171412);box-shadow:0 9px 9px -4px #000,0 22px 30px -6px #000c}
+.mac>i::before{content:"";position:absolute;top:0;left:50%;width:15%;height:42%;margin-left:-7.5%;border-radius:0 0 6px 6px;background:linear-gradient(90deg,#1b1816,#4a423c 12% 88%,#1b1816)}
+@media(max-width:760px){.mac{width:92%;margin-top:120px}.wall .mac .panel{padding:5px 5px 6px;border-radius:10px 10px 0 0}.mac .tabs{padding-top:calc(5px + 3.2%)!important}.mac .tabs::before{top:5px;left:5px;right:5px}.mac .panel::after{top:3px}.mac .popup{border-radius:5px}}
+/* A record ledge has a front lip. The cover stands behind it, so the wood holds it and it can't look like it is sliding off. */
+.stand{height:9px;background:none;box-shadow:none}
+.stand .sleeve,.stand .disc{bottom:0}.eco .sleeve h3,.par .sleeve h3{bottom:10%}
+.stand .sleeve{box-shadow:inset 0 0 0 1px #fff1,inset 2px 0 3px #fff2,7px 0 14px -5px #000b}
+.stand::before{content:"";position:absolute;left:0;right:0;bottom:-6px;height:22px;border-radius:2px 2px 0 0;background:linear-gradient(#2b1d11,#3d2a19 60%)}
+.stand::after{content:"";position:absolute;z-index:3;left:0;right:0;bottom:-7px;height:18px;pointer-events:none;border-radius:2px;background:linear-gradient(90deg,#5d452c,#8a6942 34%,#7d5e3a 66%,#543e28);box-shadow:inset 0 1px #d0a978,inset 0 -7px 7px -4px #2a1c10,0 -5px 8px -1px #000a,0 26px 34px -8px #000c,0 60px 80px -20px #000a}
+.next .stand::before,.next .stand::after{display:block}
+/* The name in a soft, heavy 70s face. */
+@font-face{font-family:bagel;font-display:swap;src:url(img/bagel.woff2) format('woff2')}
+.title h1{font-family:bagel,League,sans-serif;text-transform:none;letter-spacing:-.015em;line-height:.98;padding-top:0;font-size:min(12.3vw,28vh)}
+@media(max-width:760px){.title h1{line-height:.92;font-size:min(21.8vw,18vh)}}
+#contact .mail{background:none;text-decoration:underline;text-decoration-thickness:max(1px,.035em);text-underline-offset:.2em;text-decoration-skip-ink:auto}
+#contact .mail:hover{text-decoration-thickness:max(2px,.07em)}
+/* Music is a stage. The room goes dark, the photo sits in the middle with its edges lost in the dark. */
+#music{position:relative;z-index:1;padding-top:max(104px,13vh);padding-bottom:16vh;text-align:center}
+#music::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);width:100vw;top:-6vh;bottom:-10vh;background:linear-gradient(#0000,#040302f2 24%,#040302 50%,#040302f2 78%,#0000)}
+.plays{position:relative;margin:0 auto}
+.plays picture{display:contents}.plays img{display:block;width:100%;height:100%;object-fit:cover}
+/* Edge to edge, cropped like the first screen, melting only at the dark bottom. The sign stands where the name stood. */
+#music{padding:0;margin-top:14vh;height:100vh;text-align:left}
+.plays{position:absolute;left:calc(50% - 50vw);width:100vw;top:0;height:100%}
+.plays img{object-position:50% 7%;-webkit-mask:linear-gradient(#0000,#000 16% 62%,#0009 78%,#0000 98%);mask:linear-gradient(#0000,#000 16% 62%,#0009 78%,#0000 98%)}
+#music .sign{position:absolute;left:calc(max(var(--pad),50% - 620px) + 6px);top:calc(var(--pad)*1.6 + 27px)}
+/* A slightly shorter shade behind the menu, so the sign can hang right under it. */
+.veil{height:calc(var(--pad)*1.6 + 38px)}
+@media(max-width:760px){#music{height:92vh}.plays{top:78px!important}#music .sign{top:70px;left:50%;transform:translateX(-50%)}.plays img{object-position:50% 0}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+nav{align-items:center;text-shadow:0 0 12px #000a,0 1px 3px #0008}
+@media(max-width:374px){#music .sign{font-size:27px}nav{gap:8px}nav a{font-size:12.500px}a[href='#top']{font-size:15px!important}}
+/* A smaller record player, with a line under it on the first screen that says what it does. */
+.deck.mini{width:clamp(86px,7vw,104px);bottom:calc(var(--pad)*.7 + 36px)}
+.drop{position:absolute;left:50%;top:100%;transform:translateX(-50%);padding:21px 0 4px;white-space:nowrap;font:400 13.500px/1.2 'Hanken Grotesk',sans-serif;color:#e9dcc7;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.drop::before{content:"";position:absolute;left:50%;top:12px;width:7px;height:7px;margin-left:-4px;border:solid currentColor;border-width:1.300px 0 0 1.300px;transform:rotate(45deg);transition:transform .4s}
+.mini.cued[aria-pressed=false] .drop{opacity:1;visibility:visible}
+.mini:hover .drop::before{transform:translateY(-3px) rotate(45deg)}
+/* With no line under it, the record player settles down into that space. */
+.deck.mini{transform:translateY(32px);transition:opacity .5s,visibility .5s,transform .6s cubic-bezier(.3,0,.2,1)}
+.deck.mini.cued[aria-pressed=false]{transform:none}
+@media(prefers-reduced-motion:reduce){.deck.mini{transition:none}}
+/* The GitHub mark in place of the word. The padding keeps it easy to tap. */
+.plate a.gh{align-self:center;display:block;margin:-9px -10px;padding:10px;background:none;line-height:0}
+.gh svg{width:19px;height:19px;fill:currentColor;transition:transform .3s}.gh:hover svg{transform:scale(1.12)}
+/* Both pictures fill their MacBook screen edge to edge. The screen has the shape of the Music Brain picture, so nothing of it is cut. */
+.wall .mac .panel{aspect-ratio:auto}
+.mac .screen,.mac .tabs .screen{height:auto;aspect-ratio:1300/884;object-fit:cover;object-position:50% 50%;border-radius:7px 7px 0 0}
+.mac .tabs{padding-top:7px!important}.mac .tabs::before{display:none}
+.mac .popup{top:7.500%}
+@media(max-width:760px){.mac .tabs{padding-top:5px!important}}
+/* The sign hangs in the dark above the photo, clear of the player's head. The menu link stops with the sign right under the menu. */
+@media(max-width:760px){#music{height:calc(100vh - 20px);scroll-margin-top:74px}.plays{top:58px!important}}
+/* Section titles as lit signs, the same as the Music sign. */
+:is(#work,#projects,#music) h2{line-height:1}
+:is(#work,#projects,#music) h2 span{display:inline-block;margin-left:6px;padding:.3em .55em .26em;font:400 clamp(34px,3.300vw,46px)/1 League,'Arial Narrow',sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#1a0f07;border-radius:3px;background:radial-gradient(ellipse 75% 120% at 50% 45%,#fff3d6,#f3d7a2 62%,#d9ac68);box-shadow:0 0 0 5px #17110c,0 0 0 6px #57452f,0 0 46px 6px rgb(255 205 130/.26),0 18px 30px -8px #000}
+/* The Music sign, lined up with the other two, and the Instagram mark beside it. */
+.bill{position:absolute;z-index:2;left:max(var(--pad),calc(50% - 620px));top:calc(var(--pad)*1.6 + 27px);display:flex;align-items:center;gap:12px}
+#music .bill h2{margin:0;padding:0;max-width:none}
+.ig{display:block;padding:10px;color:#fffaf0;line-height:0}
+.ig svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.800;filter:drop-shadow(0 1px 5px #000b);transition:transform .3s}.ig .dot{fill:currentColor;stroke:none}.ig:hover svg{transform:scale(1.1)}
+@media(max-width:760px){.bill{top:0;gap:8px}.ig svg{width:27px;height:27px}}
+/* The photo starts on a hard line under the sign, and still melts away at the dark bottom. */
+#music{height:calc(100vh - var(--pad)*1.6 - 27px);min-height:520px;scroll-margin-top:calc(var(--pad)*1.6 + 27px)}
+.bill{top:0}
+.plays{top:104px;height:calc(100% - 104px)}
+.plays img{-webkit-mask:linear-gradient(#000 68%,#0009 84%,#0000 99%);mask:linear-gradient(#000 68%,#0009 84%,#0000 99%)}
+@media(max-width:760px){#music{height:calc(100vh - 20px);scroll-margin-top:74px}.plays{top:80px!important;height:100%}.plays img{-webkit-mask:linear-gradient(#000 60%,#0009 74%,#0000 92%);mask:linear-gradient(#000 60%,#0009 74%,#0000 92%)}}
+/* Records: pulled well out of the cover, pressed in colour, with a real-size label. The light on them stays put while the label turns. */
+.lps .stand{margin-top:calc(65% + 6px)}
+.lps .sleeve{left:2%;width:65%;container-type:inline-size;filter:none}
+.lps .sleeve h3{font-size:14cqw}
+.lps .disc{left:37%;width:62%}
+.lps p{padding-left:2%}@media(min-width:761px){.lps{gap:40px}}
+.disc{--v:#17120e;--v2:#2a221b;overflow:hidden;background:
+conic-gradient(from -62deg,#fff0 0 4%,#fff3 9%,#fff0 15% 50%,#ffffff26 58%,#fff0 65%),
+radial-gradient(closest-side,#0000 44%,#0005 44.500% 45.500%,#0000 46% 61%,#0004 61.500% 62.300%,#0000 63% 79%,#0004 79.500% 80.200%,#0000 81% 96%,#0006 99%),
+repeating-radial-gradient(circle,var(--v) 0 1.400px,var(--v2) 1.900px 2.700px)}
+.disc::before{content:"";position:absolute;inset:33.500%;border-radius:50%;background:radial-gradient(closest-side,#0b0806 0 7%,#0000 8.500%),var(--art) center/100%,var(--label);box-shadow:0 0 0 1px #0005,inset 0 0 0 3px #0000001c;transition:transform 1.6s cubic-bezier(.3,0,.1,1)}
+a.lp:hover .disc{transform:translateX(5%)}a.lp:hover .disc::before{transform:rotate(200deg)}
+.eco .disc{--v:#0d3522;--v2:#1b5638;--art:url(img/lp-ecocred.svg)}.tel .disc{--v:#8a4a12;--v2:#b8691f;--art:url(img/lp-telemetry.svg)}.par .disc{--v:#c2b189;--v2:#e4d7b3;--art:url(img/lp-parts.svg)}
+.sleeve::after{background:linear-gradient(172deg,#ffe6b02e,#0000 40%,#08050338),linear-gradient(90deg,#0000 96%,#0003)}
+.next .stand{margin-top:135px}@media(max-width:760px){.next .stand{margin-top:110px}}
+/* Big screens: everything opens up, and the bookcase becomes three columns that fit in one view. */
+@media(min-width:1600px){
+:root{--wide:min(1800px,100vw - var(--pad)*2)}
+#projects h2,#work h2,.wall,.case,.lps{max-width:var(--wide)}
+.bill{left:calc(50% - var(--wide)/2)}
+#projects{scroll-margin-top:calc(112px - 22vh)}
+.lps{gap:64px}.lp p{font-size:18px}.lp b{font-size:23px}
+.wall{grid-template-columns:10fr 14fr 11fr;grid-template-rows:1fr 1fr}
+.wall>.item{grid-column:auto;grid-row:auto}
+.wall>.duo{grid-column:1;grid-row:1/3}.wall>.l2{grid-column:2;grid-row:1}.wall>.l3{grid-column:2;grid-row:2}.wall>.l4{grid-column:3;grid-row:1}.wall>.l5{grid-column:3;grid-row:2}
+.wall .item .led{width:min(19vw,350px)}
+}
+/* Email, GitHub and LinkedIn side by side, in the middle of the light. */
+#contact .else{top:47.5%;transform:translateY(-50%);gap:clamp(30px,3.4vw,60px)}
+#contact .else svg{width:clamp(38px,3vw,54px);height:auto}
+/* Section titles in the letters of the name on the first screen. */
+:is(#work,#projects,#music) h2.big{font:400 var(--ts)/.95 bagel,Jost,sans-serif;letter-spacing:.005em;color:#fff7e8}
+:root{--ts:clamp(54px,5vw,104px)}#work h2.big,#projects h2.big{padding-bottom:26px}
+#music{--band:calc(var(--ts) + 34px)}.plays{top:var(--band)!important;height:calc(100% - var(--band))}
+@media(max-width:760px){:root{--ts:50px}.plays{height:100%}#music{--band:66px}}
+/* Work: printed covers, big, side by side on one oak ledge. A real record waits behind each. */
+.eco .sleeve{background-image:url(img/cover-green.webp)}.tel .sleeve{background-image:url(img/cover-amber.webp)}.par .sleeve{background-image:url(img/cover-cream.webp)}
+.sleeve{filter:none!important}.sleeve::after{background:linear-gradient(176deg,#fff2d81c,#0000 35%,#0503022e)}
+.eco .sleeve h3{color:#f4e3bd}.tel .sleeve h3{color:#1a0d06}.par .sleeve h3{color:#1c2a83}
+.disc,.eco .disc,.tel .disc,.par .disc{background:url(img/record.webp) center/100%}
+.disc::before{inset:31.8%;background:radial-gradient(closest-side,#0b0806 0 7%,#0000 8.500%),var(--lab);mix-blend-mode:multiply;box-shadow:none}
+.eco{--lab:#a9d59a}.tel{--lab:#ff7a3a}.par{--lab:#8f9be0}
+.lps{position:relative;gap:0!important}
+.lps::before{content:"";position:absolute;z-index:-1;left:-12%;right:-12%;top:-60%;bottom:-20%;pointer-events:none;background:radial-gradient(closest-side,#c98f4a40,#8a5a2a1c 55%,#0000)}
+.lps .stand{margin-top:calc(79% + 6px)}
+.lps .sleeve{left:3%;width:79%;box-shadow:0 0 0 1px #0003,0 -2px 26px #0007,16px 6px 26px -8px #000b}
+.lps .disc{left:24%;width:74%;bottom:4px}
+.lps .stand::after{background:linear-gradient(#d0a978 1px,#a57a4c 2px,#7b5734 50%,#4d3420);box-shadow:0 26px 34px -8px #000c}
+.lps .stand::before{background:linear-gradient(#2b1d11,#3d2a19 60%)}
+.lps .lp:first-child .stand::after{border-radius:2px 0 0 2px}.lps .lp:last-child .stand::after{border-radius:0 2px 2px 0}.lps .lp:nth-child(2) .stand::after{border-radius:0}
+.lps .sleeve h3{font-size:12.500cqw;left:6.500%}.lps .lp p{padding-left:3%}
+a.lp:hover .disc{transform:translateX(9%)}
+@media(max-width:760px){.lps{gap:64px!important}.lps .lp .stand::after{border-radius:2px!important}}
+/* A printed card on the wall under each record, lit by the same lamp. */
+.label{box-sizing:border-box;margin:54px 0 0 3%;width:min(79%,330px);padding:20px 22px 18px;border-radius:1px;color:#2a2119;background:linear-gradient(174deg,#dccfb4,#c2b190);box-shadow:0 1px 0 #fff4 inset,0 0 0 1px #0002,3px 5px 5px -2px #0009,8px 16px 26px -6px #000b;font-size:15px;line-height:1.45;transition:transform .5s cubic-bezier(.3,0,.1,1),box-shadow .5s}
+.label b{display:block;font-weight:400;font-size:19px;line-height:1.2;color:#15100b}
+.label i{display:block;margin-top:3px;font-style:normal;color:#4f4030}
+.lps .lp .label p{margin:12px 0 0;padding:0;max-width:none;font-size:inherit;line-height:inherit;color:inherit}
+.label .more{display:inline-block;margin-top:12px;padding:0 0 1px;color:#15100b;background:none;border-bottom:1px solid #15100b70}
+a.lp:hover .label .more{border-color:#15100b}
+.lps .lp{display:flex;flex-direction:column}.label{flex:1;display:flex;flex-direction:column;align-items:flex-start}.label .more{margin-top:auto}.lps .lp .label p{margin-bottom:12px}
+@media(min-width:761px) and (max-height:1150px){#work{scroll-margin-top:calc(104px - 26vh)}.label{margin-top:40px}}
+@media(min-width:1600px){.label{width:min(79%,390px);padding:26px 28px 24px;font-size:17px}.label b{font-size:23px}}
+@media(max-width:760px){.label{margin-top:38px;width:79%}}
+/* No card: gallery text printed straight on the wall. */
+.label{background:none;box-shadow:none;padding:0;margin-top:44px;color:#d8c9b0;width:min(79%,400px)}
+.label b{color:#fffaf0}.label i{color:#b39f82}.label .more{color:#fffaf0;border-color:#fffaf080}a.lp:hover .label .more{border-color:#fffaf0}
+@media(min-width:1600px){.label{padding:0;width:min(76%,430px)}}
+@media(max-width:760px){.label{margin-top:34px}}
+/* Instagram, as tall as the letters beside it and on their middle line. */
+.bill{gap:calc(var(--ts)*.16)}.ig{padding:8px;margin:0}
+.ig svg{width:calc(var(--ts)*.84);height:auto;position:relative;top:calc(var(--ts)*.073)}
+/* Records: on hover they slide out far enough to read the label, behind the next cover if they need to. */
+.lps .stand{margin-top:calc(75% + 6px)}.lps .sleeve{width:75%}
+.lps .disc{left:27%;width:71%;container-type:inline-size;transition:transform .9s cubic-bezier(.3,0,.1,1)}
+.lps a.lp:hover .disc,.lps .lp:focus-visible .disc{transform:translateX(23%)}
+.lps .lp .disc::before,.lps a.lp:hover .disc::before{transform:none}
+.lps .disc::after{content:attr(data-n);position:absolute;left:52.6%;top:50%;width:15%;transform:translateY(-50%);font:400 3.100cqw/1 Jost,sans-serif;color:#1c120a;text-align:left;white-space:nowrap}
+@media(hover:none){.lps .stand{margin-top:calc(67% + 6px)}.lps .sleeve{width:67%}.lps .disc{left:38%;width:61%}.lps a.lp:hover .disc{transform:none}.lps .disc::after{font-size:3.300cqw}}
+.lps .par .disc::after{font-size:2.650cqw}
+/* The bookcase as a checkerboard beside DuoJazz: MacBook, Tidbyt, then Tidbyt, MacBook. */
+@media(min-width:1200px){
+.wall{grid-template-columns:10fr 11fr 3fr 11fr;grid-template-rows:1fr 1fr}
+.wall>.item{grid-column:auto;grid-row:auto}
+.wall>.duo{grid-column:1;grid-row:1/3}.wall>.l3{grid-column:2/4;grid-row:1}.wall>.l4{grid-column:4;grid-row:1}.wall>.l5{grid-column:2;grid-row:2}.wall>.l2{grid-column:3/5;grid-row:2}
+.wall .item .led{width:min(19vw,350px)}
+#projects{scroll-margin-top:calc(104px - 22vh)}
+}
+@media(min-width:1200px) and (max-width:1599px){.wall .item .led{width:min(17vw,250px)}}
+/* Contact: black where the photo ends, lit from the floor. */
+#contact{margin-top:0;isolation:isolate}
+#contact::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;bottom:0;pointer-events:none;background:
+radial-gradient(ellipse 24vmax 13vh at 50% 100%,#ffe9bd66,#f0b9662b 50%,#0000),
+radial-gradient(ellipse 46vmax 62vh at 50% 100%,#eab56a4d,#b87f4224 50%,#0000),
+radial-gradient(ellipse 78vmax 88vh at 50% 100%,#7a56311f,#0000)}
+@media(max-width:760px){#contact::before{background:radial-gradient(ellipse 52vw 9vh at 50% 100%,#ffe9bd5c,#f0b96626 50%,#0000),radial-gradient(ellipse 105vw 60vh at 50% 100%,#eab56a47,#b87f4222 50%,#0000)}}
+/* One soft pool of light in the middle, behind the icons. The edges stay black, so the photo can end in the dark. */
+/* Work stands on one oak picture ledge: a top surface you just see, and a front board that holds the covers. */
+.long{position:relative;container-type:inline-size;max-width:1240px;margin:0 auto}
+@media(min-width:1600px){.long{max-width:var(--wide)}}
+.lps{max-width:none!important}.lps::before,.lps .stand::before{display:none}
+.lps .stand::after{display:none}
+.niche{position:absolute;z-index:3;left:0;right:0;top:calc(25cqw + 6px);height:23px;pointer-events:none;border-radius:2px 2px 3px 3px;background:url(img/ledge-front.webp) center/1900px 23px;box-shadow:0 -4px 7px -2px #0009,0 3px 3px -1px #000c,0 16px 18px -4px #000b,0 44px 50px -14px #000a}
+.niche::before{content:"";position:absolute;z-index:-1;left:3px;right:3px;bottom:100%;height:7px;background:url(img/ledge-top.webp) center/1900px 7px}
+.lps::after{content:"";position:absolute;z-index:-1;left:3px;right:3px;top:calc(25cqw - 1px);height:8px;background:url(img/ledge-top.webp) center/1900px 8px}
+.niche::before{display:none}
+.lps .sleeve{box-shadow:0 0 0 1px #0003,-5px 0 9px -4px #0008,15px 4px 24px -7px #000c}
+.label{margin-top:50px}
+@media(max-width:760px){.niche,.lps::after{display:none}
+.lps .stand::after{display:block;left:0;right:0;bottom:-10px;height:20px;border-radius:2px 2px 3px 3px!important;background:url(img/ledge-front.webp) center/1650px 20px;box-shadow:0 -4px 7px -2px #0009,0 3px 3px -1px #000c,0 16px 18px -4px #000b}
+.lps .stand::before{display:block;left:3px;right:3px;top:auto;bottom:9px;height:8px;border-radius:0;background:url(img/ledge-top.webp) center/1650px 8px}
+.label{margin-top:36px}}
+/* A small line beside the title, on the same baseline: the Instagram mark and the name. */
+.bill{align-items:baseline;gap:clamp(12px,1.300vw,26px)}
+.ig{display:inline-flex;align-items:center;gap:.42em;padding:8px 6px;font:400 clamp(17px,1.350vw,26px)/1 Jost,Futura,sans-serif;letter-spacing:.005em;color:#e9dcc7;transition:color .3s}
+.ig:hover{color:#fffaf0}
+.ig svg{width:1.150em;height:1.150em;top:.09em;stroke-width:1.900;filter:none}.ig:hover svg{transform:none}
+.ig span{position:relative;top:.17em;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:3px;transition:background-size .35s}.ig:hover span{background-size:100% 1px}
+/* The Work shelf is a board of the bookcase: same wood, same thickness, same light edge. */
+.lps::after{display:none}
+.niche{height:9px;border-radius:2px;background:linear-gradient(90deg,#4a3623,#6b5034 32%,#624a2e 66%,#402e1d);box-shadow:inset 0 1px #a58359,0 0 0 1px #0a0f0b80,0 12px 16px -4px #000b,0 40px 50px -14px #000a}
+.label{margin-top:38px}
+@media(max-width:760px){.lps .stand::before{display:none}
+.lps .stand::after{height:7px;bottom:-1px;border-radius:2px!important;background:linear-gradient(90deg,#4a3623,#6b5034 32%,#624a2e 66%,#402e1d);box-shadow:inset 0 1px #a58359,0 0 0 1px #0a0f0b80,0 12px 16px -4px #000b}
+.label{margin-top:24px}}
+.mac .film{position:relative;overflow:hidden;container-type:inline-size;background:#0f3a20}
+.film img,.head{position:absolute;inset:0;width:100%;height:100%}.film img{object-fit:cover}
+.head{transition:transform .25s steps(3)}.man{transform-origin:12.560% 56.040%}.woman{transform-origin:60.260% 62.920%}
+.head img{visibility:hidden}.head img.on{visibility:visible}
+.film p{position:absolute;left:0;right:0;bottom:4.500%;margin:0;text-align:center;font:500 max(12px,5cqw)/1.2 "Hanken Grotesk",system-ui,sans-serif;color:#fffaf0;text-shadow:0 1px 3px #000,0 0 8px #000}
+.film span{opacity:0;transition:opacity .15s}.film span.on{opacity:1}
+/* Printed record labels, one per cover. The paper of the real label shows through. The record rolls a little as it slides out. */
+.eco .disc{--lab:url(img/label-eco.webp) center/100%}.tel .disc{--lab:url(img/label-tel.webp) center/100%}.par .disc{--lab:url(img/label-par.webp) center/100%}
+.disc::before{inset:31.6% 32.400% 31.7% 31.5%}
+.lps .disc::after{display:none}
+@media(hover:none){.lps .disc{left:41.400%;width:59%}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.lps .lp .disc::before{transform:rotate(-140deg);transition:transform .9s cubic-bezier(.3,0,.1,1)}.lps a.lp:is(:hover,:focus-visible) .disc::before{transform:none}}
+.deck svg{position:relative;filter:drop-shadow(0 1px 2px rgb(0 0 0/.4))}.deck.mini::before{content:"";position:absolute;inset:-34px -44px;pointer-events:none;}.open .deck.mini::before{background:radial-gradient(closest-side,rgb(14 9 5/.97) 62%,transparent)}
+.now{position:absolute;left:50%;bottom:calc(100% + 8px);padding:9px 14px 10px;border-radius:9px;background:#21170f;box-shadow:inset 0 0 0 1px rgb(255 236 205/.13),0 8px 24px rgb(0 0 0/.45);text-align:center;white-space:nowrap;font:400 13px/1.4 'Hanken Grotesk',sans-serif;color:#cdbfaa;opacity:0;visibility:hidden;transform:translate(-50%,6px);transition:opacity .3s,visibility .3s,transform .35s cubic-bezier(.2,.8,.3,1);pointer-events:none}
+@media(max-width:1100px){.now{bottom:calc(100% + 5px);padding:7px 9px 8px;font-size:11px;line-height:1.3}.now b{font-size:13px!important;gap:6px!important}.now .eq{height:10px;gap:2px}.now .eq i{width:2.5px}}
+.eq{display:flex;align-items:flex-end;gap:2.5px;height:11px}.eq i{width:3px;height:100%;border-radius:1px;background:#e9a85c;transform:scaleY(.3);transform-origin:50% 100%}
+.eq i:nth-child(1){transform:scaleY(.45)}.eq i:nth-child(2){transform:scaleY(.9)}.eq i:nth-child(3){transform:scaleY(.6)}
+@media(prefers-reduced-motion:no-preference){.deck[aria-pressed=true] .eq i{animation:eq 1.5s ease-in-out infinite alternate}.eq i:nth-child(2){animation-duration:1.15s!important;animation-delay:-.6s!important}.eq i:nth-child(3){animation-duration:1.8s!important;animation-delay:-1.1s!important}.eq i:nth-child(4){animation-duration:1.3s!important;animation-delay:-.3s!important}}
+@keyframes eq{0%{transform:scaleY(.22)}35%{transform:scaleY(.75)}60%{transform:scaleY(.4)}100%{transform:scaleY(1)}}
+/* On phones the subtitle breaks into short lines beside the player; the trombone is level with the player's feet. The label may cover the subtitle for a moment. */
+@media(max-width:760px){.title{padding-bottom:10px!important}.title .role{font-size:clamp(13px,3.85vw,17px)}}
+@media(min-width:761px){.title .role{font-size:clamp(14.5px,1.8vw,30px);line-height:1.4}}
+.role .also{opacity:.72}.also i{font-style:normal}
+@media(max-width:760px){.title .role{max-width:calc(100% - 92px);position:relative;height:calc(75.5px + .36em)}.also{position:absolute;left:0;bottom:calc(6px - .44em);white-space:nowrap}.also i{display:none}}
+/* The base of the player always stands on the baseline of the subtitle's last line; its feet hang below. 'Drop the needle' is above it, where the name of the song shows once it plays. */
+.deck.mini,.deck.mini.cued[aria-pressed=false]{transform:none}.deck.mini{--w:clamp(86px,7vw,104px);width:var(--w);bottom:calc(clamp(26px,4.4vh,44px) + .39*clamp(14.5px,1.8vw,30px) - .04375*var(--w))}
+.drop{top:auto;bottom:100%;padding:0 0 14.6px;font-size:13px}.drop::before{top:auto;bottom:7.5px;margin-left:-3.5px;box-sizing:border-box;border-width:1.2px 0 0 1.2px;opacity:.6;transform:rotate(225deg)}.mini:hover .drop::before{transform:translateY(3px) rotate(225deg)}
+@media(max-width:760px){.deck.mini{bottom:calc(16px - .04375*var(--w))}.drop{font-size:12px;padding-bottom:12.4px}.drop::before{bottom:6px}}
+.now>span{display:block}.now b{position:relative;left:-7px;display:flex;justify-content:center;align-items:baseline;gap:7px;font-weight:500;font-size:14.5px;color:#fff6e6}
+.deck[aria-pressed=true]:is(.say,:focus-visible) .now{opacity:1;visibility:visible;transform:translateX(-50%)}
+@media(hover:hover){.deck[aria-pressed=true]:hover .now{opacity:1;visibility:visible;transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.now{transition:none}}
+@media(orientation:landscape) and (max-height:480px){.front{min-height:0}}
+@media(hover:none) and (min-width:761px){.niche{top:calc(67cqw/3 + 6px)}.lps::after{top:calc(67cqw/3 - 1px)}}
+.plate:has(a+a.gh){grid-template-columns:auto auto 1fr}@media(max-width:350px){.plate:has(a+a.gh){column-gap:13px}}
+</style>
+</head>
+<body>
+<div class="room" aria-hidden="true"><div class="lamp"></div><div class="grain"></div><div class="dim"></div></div>
+<div class="veil"></div>
+<header id="top">
+<a class="mark js-wait" href="#top">Brian Lichliter</a>
+<nav aria-label="Main"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#music">Music</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+<div class="front"><picture><source media="(max-width:760px) and (orientation:portrait)" srcset="img/window-phone.webp"><img src="img/window.webp" width="1920" height="1200" fetchpriority="high" alt="A turntable on a walnut cabinet between plants, in front of a window"></picture>
+<div class="title"><h1><span>Brian</span> <span>Lichliter</span></h1><p class="role">Design Lead, AI &amp; Developer Platforms @&nbsp;Workday <span class="also"><i>·&nbsp;</i>Jazz&nbsp;Trombonist</span></p></div></div>
+<section id="work"><h2 class="big">Work</h2>
+<div class="long"><i class="niche"></i><div class="lps">
+<div class="lp eco"><div class="stand"><i class="disc" data-n="EcoCRED"></i><div class="sleeve"><h3>EcoCRED</h3></div></div><div class="label"><b>Exelon</b><i>Lead designer and scrum master</i><p>An app that helps people make their company greener. I worked on it from the first brainstorm to the App Store.</p></div></div>
+<div class="lp tel"><div class="stand"><i class="disc" data-n="Telemetry"></i><div class="sleeve"><h3>Telemetry</h3></div></div><div class="label"><b>CME</b><i>Workshops, design and build</i><p>An in-house tool that makes very fast trading software even faster. I helped find its story, then designed and built its site.</p></div></div>
+<div class="lp par"><div class="stand"><i class="disc" data-n="PartsSource"></i><div class="sleeve"><h3>PartsSource</h3></div></div><div class="label"><b>One-week sprint</b><i>Research, workshops and prototypes</i><p>Prototypes that showed ordering hospital parts could be simple.</p></div></div>
+</div></div></section>
+<section id="projects"><h2 class="big">Projects</h2><div class="case"><div class="wall">
+
+<article class="item duo"><div class="bay"><div class="phone"><img class="screen" src="img/duojazz-lick.webp" width="900" height="1772" loading="lazy" alt="DuoJazz on an iPhone: a lick in G minor as sheet music, with play, tempo and octave buttons above a large record button"></div><img class="lean" src="img/lean-a.svg" width="109" height="297" alt=""></div>
+<div class="plate"><h3>DuoJazz</h3><a href="mailto:brian.lichliter@gmail.com?subject=DuoJazz%20TestFlight">Request TestFlight</a><p>Learn jazz licks by sight, then by ear, in all 12 keys.</p></div></article>
+<article class="item wide l3"><div class="bay"><div class="mac"><div class="panel tabs"><img class="screen" src="img/music-brain-swipe.webp" width="1300" height="884" loading="lazy" alt="Music Brain’s Swipe page: one new song with its cover, and the playlists it could go in"></div><i></i></div></div>
+<div class="plate"><h3>Music Brain</h3><a href="https://lichliter.github.io/music-brain-public/">Try the demo</a><a class="gh" href="https://github.com/lichliter/music-brain-public" aria-label="Music Brain on GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><p>Spotify, Apple Music and YouTube Music, kept as one library.</p></div></article>
+<article class="item half l4"><div class="bay"><div class="led"><div><picture><source media="(prefers-reduced-motion:reduce)" srcset="img/now-playing-still.webp"><img class="screen" src="img/now-playing.webp" width="600" height="308" loading="lazy" alt="LED display: So What, Miles Davis, with the audio format"></picture></div></div><img class="lean" src="img/lean-b.svg" width="77" height="297" alt=""><img class="snake" src="img/snake.svg" width="300" height="470" alt=""></div>
+<div class="plate"><h3>Now Playing for Tidbyt</h3><a class="gh" href="https://github.com/lichliter/avr-tidbyt" aria-label="Now Playing for Tidbyt on GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><p>What’s on the stereo or the TV, and how good the signal is.</p></div></article>
+<article class="item half l5"><div class="bay"><div class="led"><div><img class="screen dots" src="img/eight-sleep.png" width="640" height="320" loading="lazy" alt="LED display: bed level minus 4, room 68 degrees"></div></div><img class="pilea" src="img/pilea.svg" width="320" height="330" alt=""></div>
+<div class="plate"><h3>Eight Sleep for Tidbyt</h3><a class="gh" href="https://github.com/lichliter/eightsleep-tidbyt" aria-label="Eight Sleep for Tidbyt on GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><p>The bed’s setting and the room’s temperature, at a glance.</p></div></article>
+<article class="item wide l2"><div class="bay"><div class="mac"><div class="panel video"><div class="screen film" role="img" aria-label="A man and a woman, made of cut paper, talk over coffee. English subtitles on the picture: You said eight. I said around eight. It’s midnight. The band was good."><img src="img/pp-bg.webp" width="1300" height="883" loading="lazy" alt=""><div class="head man"><img class="on" src="img/pp-man-0.webp" width="1300" height="883" loading="lazy" alt=""><img src="img/pp-man-1.webp" width="1300" height="883" loading="lazy" alt=""><img src="img/pp-man-2.webp" width="1300" height="883" loading="lazy" alt=""></div><div class="head woman"><img class="on" src="img/pp-woman-0.webp" width="1300" height="883" loading="lazy" alt=""><img src="img/pp-woman-1.webp" width="1300" height="883" loading="lazy" alt=""><img src="img/pp-woman-2.webp" width="1300" height="883" loading="lazy" alt=""></div><img src="img/pp-collar.webp" width="1300" height="883" loading="lazy" alt=""><p aria-hidden="true"><span>You said eight.</span></p></div><img class="popup" src="img/dialogue-popup.png" width="660" height="664" loading="lazy" alt="The Dialogue popup: reading ahead, Spanish, ready 2 seconds early, with a Stop subtitles button"></div><i></i></div></div>
+<div class="plate"><h3>Dialogue</h3><a class="gh" href="https://github.com/lichliter/dialogue" aria-label="Dialogue on GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><p>English subtitles for any video in your browser, written on your own Mac.</p></div></article>
+</div></div></section>
+<section id="music"><div class="bill"><h2 class="big">Music</h2><a class="ig" href="https://www.instagram.com/literbeats/" target="_blank" rel="noopener" aria-label="literbeats on Instagram, opens in a new tab" title="literbeats on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle class="dot" cx="17.2" cy="6.800" r="1.2"/></svg><span>literbeats</span></a></div><div class="plays"><picture><source media="(max-width:760px)" srcset="img/playing-phone.webp"><img src="img/playing-ipad.webp" srcset="img/playing-ipad.webp 2000w, img/playing-ipad-3220.webp 3220w" sizes="100vw" width="1610" height="2500" loading="lazy" alt="Playing trombone in front of a bright café window"></picture></div></section>
+<section id="contact"><h2>Contact</h2><div class="else"><a href="mailto:brian.lichliter@gmail.com" aria-label="Email brian.lichliter@gmail.com" title="brian.lichliter@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.200 3.500h19.600A2.200 2.200 0 0 1 24 5.700v.55L12 13.700 0 6.250V5.700a2.200 2.200 0 0 1 2.200-2.200ZM0 8.700l12 7.450L24 8.700v9.600a2.200 2.200 0 0 1-2.200 2.200H2.200A2.200 2.200 0 0 1 0 18.300Z"/></svg></a><a href="https://github.com/lichliter" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a href="https://www.linkedin.com/in/lichliter/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></div></section>
+</main>
+<div class="tale" hidden></div>
+<button class="deck mini fresh cued" type="button" aria-pressed="false" aria-label="Drop the needle, play music" title="Play music">
+<svg viewBox="0 0 160 62" fill="currentColor" aria-hidden="true"><path d="M15 55h13l-1.500 3h-10zM132 55h13l-1.500 3h-10z"/><rect y="43" width="160" height="12" rx=".7"/><rect x="55" y="39" width="12" height="5"/><rect x="15" y="36.800" width="92" height="3.600" rx=".5"/><rect x="10" y="33.600" width="102" height="2" rx="1"/><rect x="60.200" y="30.500" width="1.600" height="4" rx=".5"/><rect x="124.500" y="41" width="13" height="2.500"/><rect x="128.200" y="24" width="5.600" height="19"/><g class="arm"><g class="ride"><rect x="88" y="22.100" width="54" height="1.800" rx=".8"/><rect x="138.500" y="19.400" width="8.500" height="7.200" rx=".9"/><path d="M90 21.900 88 21.700 76.500 25.400v2h9.200l4.800-3.600z"/><path d="M77.300 27.400h6.400l-.9 2.300h-4.700z"/><path d="M78.600 29.500h.9v4.300h-.9z"/></g><circle cx="131" cy="23" r="3.200"/></svg><span class="drop">Drop the needle</span><span class="now"><span><b><i class="eq"><i></i><i></i><i></i><i></i></i>Arirang</b>The Airmen of Note</span></span></button>
+<script>
+const room=document.querySelector('.room');
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+
+// ---- The name: centered on the first screen, top left once you scroll.
+const $=q=>document.querySelector(q),name=$('h1'),role=$('.role'),nav=$('nav'),dim=$('.dim'),veil=$('.veil'),lamp=$('.lamp'),mark=$('.mark'),ledge=$('.ledge');
+const tale=$('.tale');let side=null;
+const wall=$('#projects .wall'),deckEl=$('.deck'),mini=deckEl;let lastY=0;
+const front=$('.front'),place=()=>scroll();
+const fade=(el,o)=>{o=Math.min(1,Math.max(0,o));el.style.opacity=o;el.style.visibility=o?'':'hidden'};
+const shelves=document.querySelectorAll('.wall>.item');
+function light(){
+ if(side)return;const mid=innerHeight*.52,reach=innerHeight*.42;
+ for(const e of shelves){const q=e.getBoundingClientRect(),s=q.height*.12;
+  // A shelf counts as in the middle while the middle line crosses it. Past its edge the light falls off.
+  const far=Math.max(0,q.top+s-mid,mid-q.bottom+s)/reach,l=1-Math.min(1,far);e.style.setProperty('--lit',(l*l*(3-2*l)).toFixed(3))}
+}
+function scroll(){mini.classList.toggle("cued",!side&&scrollY<24);light();
+ const y=side?tale.scrollTop:scrollY,p=Math.min(1,Math.max(0,y/(front.offsetHeight*.9))),e=side?1:p*p*(3-2*p);
+ fade(mark,side?1:(p-.55)*2.6);
+ const quiet=mini.getAttribute('aria-pressed')!=='true';
+ mini.classList.toggle('away',!!side&&quiet);
+ if(Math.abs(y-lastY)>4)lastY=y;
+ const back=side?0:Math.min(1,Math.max(0,1-$('#contact').getBoundingClientRect().top/innerHeight));
+ const night=side?0:Math.min(1,Math.max(0,1.15-$('#music').getBoundingClientRect().top/innerHeight));dim.style.opacity=side?.2:Math.max(.34*e*(1-back),night);veil.style.opacity=side?Math.min(1,y/90):e*Math.min(1,(1-back)*7);
+}
+deckEl.onpointerenter=()=>deckEl.classList.remove('fresh');
+for(const d of [deckEl,mini])d.onpointerleave=()=>d.classList.remove('lifted');
+$('.arm').onanimationend=e=>e.animationName==='dip'&&deckEl.classList.remove('fresh');
+place();mark.classList.remove('js-wait');
+document.fonts.ready.then(place);
+// The shelf lamps come on as you reach them.
+const lamps=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('dark');lamps.unobserve(e.target)}}),{rootMargin:'0px 0px -22% 0px'});
+document.querySelectorAll(".wall>*").forEach(e=>{if(!still.matches)e.classList.add('dark');lamps.observe(e)});
+addEventListener('scroll',scroll,{passive:true});addEventListener('resize',place);
+
+// The light leans toward the pointer, slowly.
+let aim=50,x=50,moving=0;
+function drift(){x+=(aim-x)*.035;lamp.style.setProperty('--x',x.toFixed(2)+'%');moving=Math.abs(aim-x)>.02&&requestAnimationFrame(drift)}
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||still.matches)return;aim=50+(e.clientX/innerWidth-.5)*14;if(!moving)moving=requestAnimationFrame(drift)});
+
+// Dialogue: two paper people talk in turn. The scene runs only while it is on screen, and stays still with reduced motion.
+{const film=$('.film'),line=film.querySelector('span'),heads=[...film.querySelectorAll('.head')];
+const lines=[[0,'You said eight.','1210120'],[1,'I said around eight.','12012101210'],[0,'It’s midnight.','12101210'],[1,'The band was good.','1201210120']];
+let run=0,at=0;
+const wait=t=>new Promise(r=>setTimeout(r,t)),mouth=(who,n)=>{const c=[...heads[who].children];if(c[n].complete&&c[n].naturalWidth)c.forEach((x,k)=>x.classList.toggle('on',k===n))};
+const tilt=(who,d)=>heads[who].style.transform=d?'rotate('+(who?-d:d)+'deg)':'';
+const rest=()=>{for(const w of [0,1]){mouth(w,0);tilt(w,0)}};
+async function play(id){
+ while(id===run){
+  const [who,text,beats]=lines[at],other=1-who;line.textContent=text;line.classList.add('on');
+  tilt(who,1);await wait(240);if(id!==run)return;
+  let k=0;for(const n of beats){mouth(who,+n);if(k++%3===0)tilt(who,[1.6,2.4,1.2,2][(k/3|0)%4]);await wait(n==='0'?160:115);if(id!==run)return}
+  mouth(who,0);tilt(who,.8);await wait(450);if(id!==run)return;
+  tilt(other,at===2?-2:-1.2);await wait(750);if(id!==run)return;line.classList.remove('on');tilt(who,0);
+  await wait(at===3?1700:at===2?900:380);if(id!==run)return;tilt(other,0);at=(at+1)%lines.length;
+ }
+}
+new IntersectionObserver(([e])=>{run++;rest();if(e.isIntersecting&&!still.matches)play(run);else line.classList.add('on')},{threshold:.3}).observe(film)}
+
+// Music Brain turns through its first five tabs. It waits while off screen or under the mouse, and stays on Swipe with reduced motion.
+const tabs=$('.tabs');let turn=0,shown=0,layer=1;
+const step=async()=>{
+ if(tabs.matches(':hover')&&matchMedia('(hover:hover)').matches)return;
+ const next=tabs.children[(shown+1)%tabs.children.length];
+ try{await next.decode()}catch{return}
+ if(!turn)return;
+ shown=(shown+1)%tabs.children.length;next.style.zIndex=++layer;next.style.visibility='';next.animate([{opacity:0},{opacity:1}],{duration:1100,easing:'ease-in-out'});
+};
+new IntersectionObserver(([e])=>{
+ clearInterval(turn);turn=0;if(!e.isIntersecting||still.matches)return;
+ if(tabs.children.length<2)for(const t of ['library','playlists','concerts','review']){const i=new Image(1300,884);i.className='screen';i.alt='';i.style.visibility='hidden';i.src='img/music-brain-'+t+'.webp';tabs.append(i)}
+ turn=setInterval(step,4200);
+},{threshold:.35}).observe(tabs);
+
+// ---- Music: a recording on the record player, with the sound of the record under it.
+// The file has quiet at both ends: time for the needle to land, and a run-out groove. Then the needle lifts; the next drop starts from the top.
+let ac,out,vol,off,song,say;
+function rig(){
+ if(navigator.audioSession)navigator.audioSession.type='playback';
+ ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=0;out.connect(ac.destination);
+ song=new Audio('audio/arirang-end.mp3');vol=ac.createGain();vol.gain.value=0;ac.createMediaElementSource(song).connect(vol);vol.connect(out);
+ // The song is over, or was stopped from outside, such as by a keyboard's media key: lift the needle.
+ song.onpause=()=>{if(deckEl.getAttribute('aria-pressed')==='true')deckEl.click()};
+ const pops=ac.createBuffer(1,ac.sampleRate*7,ac.sampleRate),pd=pops.getChannelData(0);
+ for(let i=0;i<pd.length;i++)pd[i]=(Math.random()*2-1)*.003;
+ for(let n=0;n<60;n++){const at=Math.random()*(pd.length-200)|0,v=Math.random()**3*.13+.012;for(let i=0;i<60;i++)pd[at+i]+=(Math.random()*2-1)*v*Math.exp(-i/11)}
+ const surf=ac.createBufferSource();surf.buffer=pops;surf.loop=true;surf.connect(out);surf.start();
+}
+function land(t){ // the soft bump of the needle meeting the record
+ const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(95,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+.16);
+ o.connect(g);g.connect(out);o.start(t);o.stop(t+.2)}
+deckEl.onclick=mini.onclick=async()=>{
+ const on=deckEl.getAttribute('aria-pressed')!=='true';
+ for(const d of [deckEl,mini]){d.setAttribute('aria-pressed',on);d.title=on?'':'Play music';d.classList.toggle('lifted',!on)}
+ document.body.classList.toggle('playing',on);deckEl.classList.remove('fresh');
+ clearTimeout(off);clearTimeout(say);deckEl.classList.toggle('say',on);if(on)say=setTimeout(()=>deckEl.classList.remove('say'),6000);
+ if(on){
+  if(!ac)rig();
+  if(song.error)song.load();
+  song.play().catch(e=>{if(e.name!=='AbortError'&&deckEl.getAttribute('aria-pressed')==='true')deckEl.click()});await ac.resume(); // play() first: Safari only allows it straight from the click
+  if(deckEl.getAttribute('aria-pressed')!=='true')return;
+  const g=out.gain,t=ac.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(.8,t+1.3,.06);land(t+1.45);
+  // The crackle is there at once. The song comes up slowly under it, as it does at the start of the file.
+  const v=vol.gain;v.cancelScheduledValues(t);v.setValueAtTime(0,t);if(song.ended||song.currentTime<2)v.setValueAtTime(1,t+.05);else{v.setValueAtTime(0,t+1.5);v.linearRampToValueAtTime(1,t+6)}
+ }else if(ac){
+  const g=out.gain,t=ac.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(0,t,.22);
+  off=setTimeout(()=>{song.pause();ac.suspend()},1600);
+ }
+};
+
+// ---- Records: each opens its story over the room, with its own link.
+let opener=null;const title=document.title;
+document.querySelectorAll('main a.lp').forEach(a=>a.addEventListener('click',()=>opener=a));
+function route(){
+ const k=location.hash.slice(1),to=k&&tale.querySelector(`[data-k="${CSS.escape(k)}"]`)||null;
+ if(to===side)return;
+ if(side)side.hidden=true;
+ side=to;tale.hidden=!to;$('main').inert=!!to;document.documentElement.classList.toggle('open',!!to);
+ if(to){to.hidden=false;tale.scrollTop=0}
+ const h=to&&to.querySelector('h2');
+ document.title=to?h.textContent+', Brian Lichliter':title;lastY=to?0:scrollY;place();
+ if(to)h.focus({preventScroll:true});else if(opener&&(!k||k==='work'))opener.focus({preventScroll:true});
+}
+tale.addEventListener('scroll',scroll,{passive:true});
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
