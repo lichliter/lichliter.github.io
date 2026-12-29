@@ -335,11 +335,12 @@ a.lp:hover .disc{transform:translateX(5%)}a.lp:hover .disc::before{transform:rot
 .eco .disc{--v:#0d3522;--v2:#1b5638;--art:url(img/lp-ecocred.svg)}.tel .disc{--v:#8a4a12;--v2:#b8691f;--art:url(img/lp-telemetry.svg)}.par .disc{--v:#c2b189;--v2:#e4d7b3;--art:url(img/lp-parts.svg)}
 .sleeve::after{background:linear-gradient(172deg,#ffe6b02e,#0000 40%,#08050338),linear-gradient(90deg,#0000 96%,#0003)}
 .next .stand{margin-top:135px}@media(max-width:760px){.next .stand{margin-top:110px}}
-/* Big screens: everything opens up, and the bookcase becomes three columns that fit in one view. */
-@media(min-width:1600px){
+/* The content is as wide as the menu at every size, so zooming never makes it jump inward. */
 :root{--wide:min(1800px,100vw - var(--pad)*2)}
 #projects h2,#work h2,.wall,.case,.lps{max-width:var(--wide)}
-.bill{left:calc(50% - var(--wide)/2)}
+.bill{left:max(var(--pad),50% - var(--wide)/2)}
+/* Big screens: everything opens up, and the bookcase becomes three columns that fit in one view. */
+@media(min-width:1600px){
 #projects{scroll-margin-top:calc(112px - 22vh)}
 .lps{gap:64px}.lp p{font-size:18px}.lp b{font-size:23px}
 .wall{grid-template-columns:10fr 14fr 11fr;grid-template-rows:1fr 1fr}
@@ -408,7 +409,7 @@ a.lp:hover .label .more{border-color:#15100b}
 .wall .item .led{width:min(19vw,350px)}
 #projects{scroll-margin-top:calc(104px - 22vh)}
 }
-@media(min-width:1200px) and (max-width:1599px){.wall .item .led{width:min(17vw,250px)}}
+@media(min-width:1200px) and (max-width:1599px){.wall .item .led{width:17vw}}
 /* Contact: black where the photo ends, lit from the floor. */
 #contact{margin-top:0;isolation:isolate}
 #contact::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;bottom:0;pointer-events:none;background:
@@ -418,8 +419,7 @@ radial-gradient(ellipse 78vmax 88vh at 50% 100%,#7a56311f,#0000)}
 @media(max-width:760px){#contact::before{background:radial-gradient(ellipse 52vw 9vh at 50% 100%,#ffe9bd5c,#f0b96626 50%,#0000),radial-gradient(ellipse 105vw 60vh at 50% 100%,#eab56a47,#b87f4222 50%,#0000)}}
 /* One soft pool of light in the middle, behind the icons. The edges stay black, so the photo can end in the dark. */
 /* Work stands on one oak picture ledge: a top surface you just see, and a front board that holds the covers. */
-.long{position:relative;container-type:inline-size;max-width:1240px;margin:0 auto}
-@media(min-width:1600px){.long{max-width:var(--wide)}}
+.long{position:relative;container-type:inline-size;max-width:var(--wide);margin:0 auto}
 .lps{max-width:none!important}.lps::before,.lps .stand::before{display:none}
 .lps .stand::after{display:none}
 .niche{position:absolute;z-index:3;left:0;right:0;top:calc(25cqw + 6px);height:23px;pointer-events:none;border-radius:2px 2px 3px 3px;background:url(img/ledge-front.webp) center/1900px 23px;box-shadow:0 -4px 7px -2px #0009,0 3px 3px -1px #000c,0 16px 18px -4px #000b,0 44px 50px -14px #000a}
