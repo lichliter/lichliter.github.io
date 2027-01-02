@@ -184,18 +184,18 @@ a.lp:hover .disc{transform:translateX(10%) rotate(70deg)}
 .deck svg{display:block;width:100%;height:auto;overflow:visible}
 .arm{transform-origin:131px 23px;transform:rotate(20deg);transition:transform 1.5s cubic-bezier(.45,0,.15,1)}
 .ride{transform-origin:131px 23px}
-.glint{opacity:0;transition:opacity 1.2s}
+.glint{opacity:0;transform-origin:0 0;transition:opacity .6s;animation:turn 1.8s linear infinite paused}
 /* Hovering lowers the needle, but not right after you lift it: then it stays up until the pointer leaves. */
 @media(hover:hover){.deck[aria-pressed=false]:not(.lifted):hover .arm{transform:rotate(5deg)}}
 .deck[aria-pressed=true] .arm{transform:none}
 .deck[aria-pressed=true] .glint{opacity:1}
 /* A record is never quite flat, so the needle rises and falls once per turn. */
 .deck[aria-pressed=true] .ride{animation:ride 1.8s ease-in-out 1.5s infinite}
-.deck[aria-pressed=true] .glint{animation:turn 1.8s linear infinite}
+.deck[aria-pressed=true] .glint{animation-play-state:running}
 /* Once, a few seconds in, the needle dips toward the record and lifts again. */
 @keyframes ride{50%{transform:rotate(2deg)}}
-@keyframes turn{from{transform:translateX(0)}to{transform:translateX(76px)}}
-@media(prefers-reduced-motion:reduce){.deck .ride,.deck .glint{animation:none!important}.arm{transition:none}}
+@keyframes turn{0%{transform:translateX(10.6px) scaleX(0.00)}4.167%{transform:translateX(10.6px) scaleX(0.55)}8.333%{transform:translateX(10.6px) scaleX(2.18)}12.5%{transform:translateX(10.6px) scaleX(4.81)}16.67%{transform:translateX(11.5px) scaleX(7.62)}20.83%{transform:translateX(13.4px) scaleX(10.26)}25%{transform:translateX(16.4px) scaleX(12.68)}29.17%{transform:translateX(20.4px) scaleX(14.82)}33.33%{transform:translateX(25.2px) scaleX(16.64)}37.5%{transform:translateX(30.8px) scaleX(18.10)}41.67%{transform:translateX(37.1px) scaleX(19.16)}45.83%{transform:translateX(43.8px) scaleX(19.81)}50%{transform:translateX(51.0px) scaleX(20.03)}54.17%{transform:translateX(58.4px) scaleX(19.81)}58.33%{transform:translateX(65.8px) scaleX(19.16)}62.5%{transform:translateX(73.1px) scaleX(18.10)}66.67%{transform:translateX(80.2px) scaleX(16.64)}70.83%{transform:translateX(86.8px) scaleX(14.82)}75%{transform:translateX(92.9px) scaleX(12.68)}79.17%{transform:translateX(98.3px) scaleX(10.26)}83.33%{transform:translateX(102.9px) scaleX(7.62)}87.5%{transform:translateX(106.5px) scaleX(4.81)}91.67%{transform:translateX(109.2px) scaleX(2.18)}95.83%{transform:translateX(110.9px) scaleX(0.55)}100%{transform:translateX(111.4px) scaleX(0.00)}}
+@media(prefers-reduced-motion:reduce){.deck .ride,.deck .glint{animation:none!important}.deck .glint{display:none}.arm{transition:none}}
 
 /* First screen: the real room under one flat dark layer, melting into the wall below. */
 @font-face{font-family:League;font-display:swap;src:url(img/league.woff2) format('woff2')}
@@ -547,7 +547,7 @@ background:radial-gradient(var(--at),#ffe3a0 0,#ffd183 calc(var(--sun)*.7),#ffb9
 </main>
 <div class="tale" hidden></div>
 <button class="deck mini cued" type="button" aria-pressed="false" aria-label="Drop the needle, play music" title="Play music">
-<svg viewBox="0 0 160 62" fill="currentColor" aria-hidden="true"><path d="M15 55h13l-1.500 3h-10zM132 55h13l-1.500 3h-10z"/><rect y="43" width="160" height="12" rx=".7"/><rect x="55" y="39" width="12" height="5"/><rect x="15" y="36.800" width="92" height="3.600" rx=".5"/><rect x="10" y="33.600" width="102" height="2" rx="1"/><rect x="60.200" y="30.500" width="1.600" height="4" rx=".5"/><rect x="124.500" y="41" width="13" height="2.500"/><rect x="128.200" y="24" width="5.600" height="19"/><g class="arm"><g class="ride"><rect x="88" y="22.100" width="54" height="1.800" rx=".8"/><rect x="138.500" y="19.400" width="8.500" height="7.200" rx=".9"/><path d="M90 21.900 88 21.700 76.500 25.400v2h9.200l4.800-3.600z"/><path d="M77.300 27.400h6.400l-.9 2.300h-4.700z"/><path d="M78.600 29.500h.9v4.300h-.9z"/></g><circle cx="131" cy="23" r="3.200"/></svg><span class="drop">Drop the needle</span><span class="now"><span><b><i class="eq"><i></i><i></i><i></i><i></i></i>Arirang</b>The Airmen of Note</span></span></button>
+<svg viewBox="0 0 160 62" fill="currentColor" aria-hidden="true"><path d="M15 55h13l-1.500 3h-10zM132 55h13l-1.500 3h-10z"/><rect y="43" width="160" height="12" rx=".7"/><rect x="55" y="39" width="12" height="5"/><rect x="15" y="36.800" width="92" height="3.600" rx=".5"/><rect x="10" y="33.600" width="102" height="2" rx="1"/><rect class="glint" y="33.600" width="1" height="2" fill="#b98a4c"/><rect x="60.200" y="30.500" width="1.600" height="4" rx=".5"/><rect x="124.500" y="41" width="13" height="2.500"/><rect x="128.200" y="24" width="5.600" height="19"/><g class="arm"><g class="ride"><rect x="88" y="22.100" width="54" height="1.800" rx=".8"/><rect x="138.500" y="19.400" width="8.500" height="7.200" rx=".9"/><path d="M90 21.900 88 21.700 76.500 25.400v2h9.200l4.800-3.600z"/><path d="M77.300 27.400h6.400l-.9 2.300h-4.700z"/><path d="M78.600 29.500h.9v4.300h-.9z"/></g><circle cx="131" cy="23" r="3.200"/></svg><span class="drop">Drop the needle</span><span class="now"><span><b><i class="eq"><i></i><i></i><i></i><i></i></i>Arirang</b>The Airmen of Note</span></span></button>
 <script>
 const room=document.querySelector('.room'),twin=room.cloneNode(true),dusk=document.createElement('b');document.querySelector('.veil').lastElementChild.append(twin,dusk);
 const still=matchMedia('(prefers-reduced-motion: reduce)');
